@@ -141,7 +141,7 @@ function ConnectionNotice({
 
   if (connection.status === "ready") {
     return (
-      <Alert className="text-left">
+      <Alert role="alert" className="text-left">
         <AlertTitle>Ollama has no chat model installed</AlertTitle>
         <AlertDescription>
           <p>
@@ -165,7 +165,7 @@ function ConnectionNotice({
   }
 
   return (
-    <Alert variant="error" className="text-left">
+    <Alert role="alert" variant="error" className="text-left">
       <AlertTitle>Can’t reach Ollama at {OLLAMA_HOST}</AlertTitle>
       <AlertDescription>
         {isLocalOrigin() ? (
@@ -406,7 +406,7 @@ function Conversation({
         <ConnectionNotice connection={connection} onRecheck={onRecheck} />
       )}
       {thread.threadError && connection.status !== "unreachable" && (
-        <Alert variant="error" className="text-left">
+        <Alert role="alert" variant="error" className="text-left">
           <AlertTitle>The reply didn’t finish</AlertTitle>
           <AlertDescription>
             <p>{thread.threadError.message}</p>
@@ -416,7 +416,7 @@ function Conversation({
         </Alert>
       )}
       {noReply && (
-        <Alert className="text-left">
+        <Alert role="alert" className="text-left">
           <AlertTitle>No reply came back</AlertTitle>
           <AlertDescription>
             <p>Your message is in the box below. Try sending it again.</p>

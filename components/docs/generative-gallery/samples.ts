@@ -16,13 +16,14 @@ const samples: GallerySample[] = [
     reply: `Text components carry headings, emphasis and status in a reply.
 
 ${block(`
-root = Stack([header, lead, body, muted, warn, sep, md])
+root = Stack([header, lead, body, muted, warn, sep, label, md])
 header = InlineHeader("Release notes", "Version 2.4 · sample content")
 lead = TextContent("Faster sync and a new export", "large-heavy")
 body = TextContent("Sync now starts in the background, so opening a project no longer waits for it.")
 muted = TextContent("Rolled out to all workspaces on Monday.", "small", "muted")
 warn = TextContent("Exports over 1 GB still time out.", "default", "warning")
 sep = Separator()
+label = Label("Label: a short caption for the block below")
 md = MarkDownRenderer("**Markdown** works too: lists, \`code\`, [links](https://example.com) and tables.\\n\\n- One\\n- Two")
 `)}`,
   },
@@ -53,7 +54,8 @@ code = CodeBlock("typescript", "export function debounce<T extends unknown[]>(fn
     reply: `Images come from URLs a tool returned. \`ImageBlock\` shows one image; \`ImageGallery\` holds several, each with a caption.
 
 ${block(`
-root = Stack([gallery])
+root = Stack([single, gallery])
+single = ImageBlock("${IMAGE}", "CRM client workspace")
 gallery = ImageGallery([{ src: "${IMAGE}", alt: "CRM workspace", details: "Client workspace" }, { src: "{origin}/logo-wordmark.svg", alt: "Honest AI wordmark", details: "Wordmark" }])
 `)}`,
   },
@@ -249,11 +251,14 @@ ov2 = OverviewCardItem("refunds", Text("text", "Refunds"), MetricIndicatorInline
     reply: `Context, composite and visual cards present things to choose between. Prices and items are sample data.
 
 ${block(`
-root = Stack([context, products, visual])
+root = Stack([context, products, people, visual])
 context = ContextCardBlock([ContextCardItem("tip1", "Shorter meetings", "Default new events to 25 minutes.", "gray"), ContextCardItem("tip2", "Focus time", "Block two hours each morning.", "gray")], "grid", true)
 products = CompositeCardBlock([p1, p2], "grid", true)
 p1 = CompositeCardItem("pro", IconText(Icon("package", "shopping"), "neutral", "m", "Widget Pro", "Best seller", true), [MetricIndicatorInline("2,410 units", "Sold this month", { direction: "up", value: 12 })], { price: MetricIndicatorWithStrikethrough("$29", "per month", "$39"), button: Button("Choose Pro", @ToAssistant("I'd like Widget Pro"), "secondary") })
 p2 = CompositeCardItem("mini", IconText(Icon("box", "shopping"), "neutral", "m", "Widget Mini", "New", true), [MetricIndicatorInline("980 units", "Sold this month", { direction: "up", value: 4 })], { price: BoldText("text", "$14"), button: Button("Choose Mini", @ToAssistant("I'd like Widget Mini"), "secondary") })
+people = CompositeCardBlock([t1, t2], "grid", true)
+t1 = CompositeCardItem("tpl", ImageTextLarge("${IMAGE}", "CRM workspace", "Client workspace", "Template · 12 views"), [Text("text", "Accounts, deals and notes in one place.")])
+t2 = CompositeCardItem("owner", ImageText("{origin}/logo-wordmark.svg", "Honest AI wordmark", "Honest AI", "Workspace owner", true), [EntityList([{ left: "Members", right: "8", rightVariant: "number" }, { left: "Projects", right: "14", rightVariant: "number" }], "small")])
 visual = VisualCardBlock([VisualCardItem(BoldText("text", "Client workspace"), "v1", "${IMAGE}", Tag("Template", null, "sm", "info"), "A CRM workspace"), VisualCardItem(BoldText("text", "Sales pipeline"), "v2", "${IMAGE}", Tag("New", null, "sm", "success"), "A CRM workspace")], "grid", true)
 `)}`,
   },
@@ -305,10 +310,24 @@ q2 = QuizQuestion("Which statement changes \`x\` through \`p\`?", ["\`p = 20;\`"
     reply: `A diagram shows how one thing leads to the next; a parts diagram labels what one thing is made of.
 
 ${block(`
-root = Stack([pointer, url])
+root = Stack([pointer, chain, url, layers, box])
 pointer = Diagram([p, x], ["points to"], "Example addresses for illustration")
 p = DiagramNode("Pointer \`p\`", "0x100", "Holds the address of \`x\`")
 x = DiagramNode("Variable \`x\`", "10", "Stored at address 0x100")
+chain = Diagram([phone, transport, electron], ["QUIC stream", "stdin/stdout JSON lines"], "Phone side, top layer first")
+phone = DiagramNode("Phone", "mobile-link-client", "Sends a versioned request {version, id, method, params}")
+transport = DiagramNode("Desktop transport", "handwork-mobile-host", "Rust child process; only handles QUIC")
+electron = DiagramNode("Electron main", "mobile-host.mjs", "Owns workspace state and secrets; answers the request")
+layers = PartsDiagram([app, tls, tcp, ip], "stack", "Top layer first.")
+app = DiagramPart("Application", "HTTP/2", "Requests and responses")
+tls = DiagramPart("Security", "TLS 1.3", "Encrypts the stream")
+tcp = DiagramPart("Transport", "TCP", "Ordered, reliable bytes")
+ip = DiagramPart("Network", "IPv6", "Routes packets between hosts")
+box = PartsDiagram([margin, border, padding, content], "nested", "CSS box model, outermost first.")
+margin = DiagramPart("Margin", "16px", "Space outside the border")
+border = DiagramPart("Border", "1px", "The visible edge")
+padding = DiagramPart("Padding", "12px", "Space inside the border")
+content = DiagramPart("Content", "320 × 80", "Text and children")
 url = PartsDiagram([scheme, host, path, query], "row", "Read it left to right.")
 scheme = DiagramPart("Scheme", "https://", "How to connect")
 host = DiagramPart("Host", "example.com", "Which server", 2)
