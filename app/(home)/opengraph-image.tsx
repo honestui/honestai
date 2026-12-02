@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt =
@@ -17,6 +19,8 @@ const colors = {
 // Set in Geist, the font next/og ships as its default. It bundles the regular
 // weight only, so the 500-weight lines render in regular.
 export default async function Image() {
+  const logo = await readFile(join(process.cwd(), "public", "logo.svg"), "base64");
+
   return new ImageResponse(
     (
       <div
@@ -31,10 +35,7 @@ export default async function Image() {
           color: colors.text,
         }}
       >
-        <div style={{ display: "flex", fontSize: 34, fontWeight: 500 }}>
-          <span>Honest</span>
-          <span style={{ marginLeft: 10, color: colors.secondary }}>AI</span>
-        </div>
+        <img src={`data:image/svg+xml;base64,${logo}`} alt="Honest AI" width={48} height={48} />
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div

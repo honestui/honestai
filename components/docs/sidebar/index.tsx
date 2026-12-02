@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/sidebar";
 import { PlaygroundLink } from "./playground-link";
 import { SidebarSections } from "./sidebar-sections";
-import { BrandWordmark } from "@/components/brand-wordmark";
+import { BrandMark } from "@/components/brand-mark";
 import { HONEST_UI_URL } from "@/globals/constants/site";
 import { source } from "@/lib/source";
 import { cn } from "@/lib/utils";
@@ -33,15 +33,7 @@ export function DocsSidebar({
             aria-label="Honest AI docs home"
             className="w-fit rounded-sm outline-none transition-opacity hover:opacity-80 focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
-            <BrandWordmark
-              className="text-xl group-data-[collapsible=icon]:hidden"
-              markClassName="size-5"
-            />
-            <BrandWordmark
-              className="hidden group-data-[collapsible=icon]:inline-flex"
-              markClassName="size-6"
-              showWordmark={false}
-            />
+            <BrandMark className="group-data-[collapsible=icon]:size-6" />
           </Link>
         </SidebarHeader>
         <SidebarContent className={cn("scroll-fade select-none", "pt-2 pb-14")}>

@@ -1,25 +1,5 @@
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 700 240"
-  fill="none"
-  role="img"
-  aria-labelledby="honest-ui-wordmark-title"
->
-  <title id="honest-ui-wordmark-title">Honest UI</title>
-
-  <g fill="currentColor" transform="translate(0 70) scale(.18)">
-    <path d="M0 0h362v115H112v453H0V0Z" />
-    <path d="M419 0h111v115H419V0Z" />
-    <path d="M419 181h111v388H168V451h251V181Z" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#2457e5" role="img" aria-label="Honest AI">
+  <g id="mark">
+    <path d="M3 18A15 15 0 0 1 18 3h7a4 4 0 0 1 4 4v4a2 2 0 0 1-2 2h-9a5 5 0 0 0-5 5v9a2 2 0 0 1-2 2H7a4 4 0 0 1-4-4Z" transform="translate(1 1)"/>
   </g>
-
-  <text
-    x="138"
-    y="157"
-    fill="currentColor"
-    font-family="Geist, Arial, sans-serif"
-    font-size="108"
-    font-weight="600"
-    letter-spacing="-3"
-  >Honest UI</text>
 </svg>

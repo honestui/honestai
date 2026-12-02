@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AnalyticsPreferences } from "@/components/site-analytics";
-import { BrandWordmark } from "@/components/brand-wordmark";
+import { BrandMark } from "@/components/brand-mark";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
             className="rounded-[var(--hui-radius-2)] outline-none focus-visible:[outline:var(--hui-focus-ring)] focus-visible:outline-offset-4"
             href="/docs"
           >
-            <BrandWordmark className="text-[17px]" markClassName="size-7" />
+            <BrandMark />
           </Link>
           <Button render={<Link href="/docs" />} size="sm" variant="link">
             Documentation
